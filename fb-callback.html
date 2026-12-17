@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Signing in…</title>
+</head>
+<body style="font:16px system-ui,sans-serif;margin:40px">
+<p id="m">Finishing sign-in…</p>
+<script>
+// Facebook sign-in for the Town Videos Poster app returns here (Meta needs an HTTPS address once an app is Live).
+// This page only hands the result to the poster running on your own Mac; nothing is sent anywhere else.
+const q = location.search;
+if (/[?&](code|error)=/.test(q)) location.replace("http://localhost:8765/" + q);
+else document.getElementById("m").textContent = "Nothing to do here.";
+</script>
+</body>
+</html>
